@@ -12,5 +12,7 @@ class DrivingLicense extends Model
 
     protected $fillable = ['license_number', 'national_id', 'license_type', 'issue_date', 'expiry_date'];
 
+    protected $casts = ['issue_date' => 'date:Y-m-d', 'expiry_date' => 'date:Y-m-d'];
+
     public function person() { return $this->belongsTo(Person::class, 'national_id', 'national_id'); }
 }
